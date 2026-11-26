@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>官网策划 · 首页原型</title>
+    <!-- 使用简单现代字体，清爽无外链 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9fafc;
+            color: #1e293b;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.07), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+            padding: 2.5rem 2.2rem;
+            border: 1px solid #eef2f6;
+        }
+
+        /* 通用标题装饰 */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #2e5bff;
+            padding-left: 1rem;
+        }
+
+        .section-title i {
+            font-style: normal;
+            font-size: 1.8rem;
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e9edf4;
+            border-radius: 1.5rem;
+            padding: 1.8rem 1.8rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            transition: all 0.1s ease;
+        }
+
+        .card:hover {
+            border-color: #cdd9f0;
+            box-shadow: 0 8px 20px -6px rgba(46, 91, 255, 0.08);
+        }
+
+        /* 布局网格 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+        }
+
+        .mt-4 {
+            margin-top: 2.2rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 1.2rem;
+        }
+
+        .text-muted {
+            color: #5b6b7c;
+            font-size: 0.95rem;
+        }
+
+        /* 顶部品牌 + 定位 */
+        .brand-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eef2f8;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: #2e5bff;
+        }
+
+        .tagline {
+            background: #eef4ff;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: #2e5bff;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid #d5e2ff;
+        }
+
+        /* 公司定位卡片 */
+        .position-card {
+            background: linear-gradient(135deg, #f1f7ff 0%, #ffffff 80%);
+            border-left: 6px solid #2e5bff;
+        }
+
+        .position-text {
+            font-size: 1.3rem;
+            font-weight: 500;
+            line-height: 1.4;
+            color: #0b2b5e;
+            margin-bottom: 0.6rem;
+        }
+
+        .position-sub {
+            color: #3b4e6b;
+            font-size: 1rem;
+        }
+
+        /* 公司概况 */
+        .about-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            flex: 1 0 140px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #62748c;
+        }
+
+        /* 产品及业务卡片 */
+        .biz-item {
+            background: #f9fcff;
+            padding: 1.4rem 1.2rem;
+            border-radius: 1.2rem;
+            transition: 0.1s;
+            border: 1px solid #e3ecfc;
+        }
+
+        .biz-item:hover {
+            background: #eef4ff;
+        }
+
+        .biz-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .biz-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: #0c2442;
+        }
+
+        /* 认证 */
+        .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .cert-badge {
+            background: #f0f5ff;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e3a8a;
+            border: 1px solid #cbd9ff;
+        }
+
+        /* 产品册模块 – 像产品册一样 */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .catalog-card {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            border: 1px solid #e6ecf5;
+            padding: 1.2rem 0.8rem 1rem 0.8rem;
+            text-align: center;
+            transition: transform 0.1s, border 0.1s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .catalog-card:hover {
+            border-color: #b7cbff;
+            transform: translateY(-2px);
+        }
+
+        .catalog-img-placeholder {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: #eef2fc;
+            border-radius: 0.9rem;
+            margin-bottom: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #2e5bff;
+            font-weight: 300;
+        }
+
+        .catalog-name {
+            font-weight: 600;
+            color: #1c2e4a;
+            margin-bottom: 0.2rem;
+        }
+
+        .catalog-desc {
+            font-size: 0.8rem;
+            color: #62748c;
+            margin-bottom: 0.6rem;
+            padding: 0 0.2rem;
+        }
+
+        .catalog-tag {
+            display: inline-block;
+            background: #eef4ff;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            padding: 0.25rem 0.8rem;
+            color: #2e5bff;
+            font-weight: 500;
+        }
+
+        /* 联系方式 & 其他 */
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+            color: #29405b;
+        }
+
+        .contact-icon {
+            width: 2rem;
+            height: 2rem;
+            background: #eef4ff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #2e5bff;
+        }
+
+        /* 询盘表单 */
+        .inquiry-section {
+            margin-top: 3rem;
+            background: #f6faff;
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            border: 1px solid #deeaff;
+        }
+
+        .inquiry-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0b2b5e;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #2c3e5c;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: #ffffff;
+            border: 1px solid #cfdcf0;
+            border-radius: 1rem;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            color: #1e293b;
+            outline: none;
+            transition: 0.1s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2e5bff;
+            box-shadow: 0 0 0 3px rgba(46, 91, 255, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .full-width {
+            grid-column: span 3;
+        }
+
+        .btn-submit {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            border: 1px solid #2e5bff;
+            box-shadow: 0 6px 12px -6px rgba(30, 58, 138, 0.25);
+        }
+
+        .btn-submit:hover {
+            background: #2e5bff;
+            border-color: #2e5bff;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.97);
+        }
+
+        /* 其他分类 (小卡片) */
+        .others-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .other-tag {
+            background: #ffffff;
+            border: 1px solid #dde5f0;
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+            color: #2c3e5c;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: 0.1s;
+            cursor: default;
+        }
+
+        .other-tag:hover {
+            background: #f0f6ff;
+            border-color: #a8c0ff;
+        }
+
+        /* 分隔线 */
+        .divider {
+            height: 1px;
+            background: #eef2f6;
+            margin: 2.5rem 0 2rem 0;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .catalog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .full-width {
+                grid-column: span 2;
+            }
+            .page {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .catalog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .brand-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+            .inquiry-section {
+                padding: 1.5rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+            .page {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        /* 简单icon（纯文本） */
+        .icon-em {
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 头部品牌 + 定位标语 -->
+        <div class="brand-bar">
+            <div class="logo">Nova<span>Tech</span></div>
+            <div class="tagline">专注 · 创新 · 可靠</div>
+        </div>
+
+        <!-- 1. 公司定位 -->
+        <div class="card position-card mb-2">
+            <div class="position-text">🚀 智能制造与物联网解决方案领跑者</div>
+            <div class="position-sub">为全球客户提供高性能产品与定制化服务，让技术更贴近业务。</div>
+        </div>
+
+        <!-- 2. 公司概况 + 产品及业务（两列布局） -->
+        <div class="grid-2 mt-4">
+            <!-- 公司概况 -->
+            <div class="card">
+                <div class="section-title"><i>🏢</i> 公司概况</div>
+                <p class="text-muted" style="margin-bottom: 1rem; line-height: 1.6;">
+                    NovaTech 成立于2012年，是一家集研发、生产、销售于一体的高新技术企业。我们专注于工业物联网、智能传感与自动化控制领域，已为全球30多个国家的客户提供优质产品与服务。
+                </p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">12+</div>
+                        <div class="stat-label">行业经验</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">300+</div>
+                        <div class="stat-label">合作客户</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">80+</div>
+                        <div class="stat-label">技术专利</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品及业务 -->
+            <div class="card">
+                <div class="section-title"><i>⚙️</i> 产品及业务</div>
+                <div class="grid-2" style="gap: 1rem;">
+                    <div class="biz-item">
+                        <div class="biz-icon">📡</div>
+                        <div class="biz-title">智能传感</div>
+                        <div class="text-muted" style="font-size: 0.85rem;">高精度传感器与无线采集模块</div>
+                    </div>
+                    <div class="biz-item">
+                        <div class="biz-icon">🖥️</div>
+                        <div class="biz-title">边缘计算</div>
+                        <div class="text-muted" style="font-size: 0.85rem;">工业网关与边缘控制器</div>
+                    </div>
+                    <div class="biz-item">
+                        <div class="biz-icon">☁️</div>
+                        <div class="biz-title">云平台</div>
+                        <div class="text-muted" style="font-size: 0.85rem;">设备管理 & 数据分析 SaaS</div>
+                    </div>
+                    <div class="biz-item">
+                        <div class="biz-icon">🔧</div>
+                        <div class="biz-title">定制服务</div>
+                        <div class="text-muted" style="font-size: 0.85rem;">软硬件一体化方案设计</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 认证 + 联系方式及其他（两列） -->
+        <div class="grid-2 mt-4">
+            <!-- 认证 -->
+            <div class="card">
+                <div class="section-title"><i>📜</i> 认证资质</div>
+                <div class="cert-list">
+                    <span class="cert-badge">ISO 9001:2015</span>
+                    <span class="cert-badge">ISO 14001</span>
+                    <span class="cert-badge">CE</span>
+                    <span class="cert-badge">RoHS</span>
+                    <span class="cert-badge">FCC</span>
+                    <span class="cert-badge">高新技术企业</span>
+                    <span class="cert-badge">专精特新</span>
+                </div>
+                <p class="text-muted" style="margin-top: 1.2rem; font-size: 0.85rem;">严格遵循国际标准，品质值得信赖。</p>
+            </div>
+            <!-- 联系方式 + 其他分类 -->
+            <div class="card">
+                <div class="section-title"><i>📞</i> 联系方式</div>
+                <div class="contact-row">
+                    <div class="contact-item"><span class="contact-icon">📧</span> contact@novatech.com</div>
+                    <div class="contact-item"><span class="contact-icon">📱</span> +86 138 0000 1234</div>
+                    <div class="contact-item"><span class="contact-icon">📍</span> 深圳市南山区科技园南区A栋</div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <div style="font-weight: 500; color: #0f172a; margin-bottom: 0.6rem; font-size: 0.95rem;">其他分类</div>
+                    <div class="others-grid">
+                        <span class="other-tag">📰 新闻动态</span>
+                        <span class="other-tag">🤝 合作伙伴</span>
+                        <span class="other-tag">📅 展会活动</span>
+                        <span class="other-tag">💼 加入我们</span>
+                        <span class="other-tag">📄 资料下载</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 产品册模块 (像产品册一样) -->
+        <div class="mt-4">
+            <div class="section-title"><i>📘</i> 产品选型册</div>
+            <div class="catalog-grid">
+                <div class="catalog-card">
+                    <div class="catalog-img-placeholder">📶</div>
+                    <div class="catalog-name">NovaSense 200</div>
+                    <div class="catalog-desc">多参数无线传感器，IP67防护</div>
+                    <div class="catalog-tag">畅销</div>
+                </div>
+                <div class="catalog-card">
+                    <div class="catalog-img-placeholder">📊</div>
+                    <div class="catalog-name">EdgeHub X1</div>
+                    <div class="catalog-desc">边缘计算网关，支持多种协议</div>
+                    <div class="catalog-tag">新品</div>
+                </div>
+                <div class="catalog-card">
+                    <div class="catalog-img-placeholder">☁️</div>
+                    <div class="catalog-name">CloudView</div>
+                    <div class="catalog-desc">设备云平台，可视化看板</div>
+                    <div class="catalog-tag">SaaS</div>
+                </div>
+                <div class="catalog-card">
+                    <div class="catalog-img-placeholder">🔌</div>
+                    <div class="catalog-name">PowerLink</div>
+                    <div class="catalog-desc">智能电源管理模块</div>
+                    <div class="catalog-tag">热卖</div>
+                </div>
+            </div>
+            <p class="text-muted" style="margin-top: 1rem; font-size: 0.9rem; text-align: right;">* 更多产品详情请下载完整产品册或联系我们</p>
+        </div>
+
+        <!-- 5. 询盘问卷 (让来访者填写) -->
+        <div class="inquiry-section">
+            <div class="inquiry-title"><i>📝</i> 快速询盘</div>
+            <form onsubmit="alert('感谢您的询盘，我们会尽快联系您！(演示)'); return false;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>您的姓名 *</label>
+                        <input type="text" placeholder="例如：张先生" required>
+                    </div>
+                    <div class="form-group">
+                        <label>公司名称</label>
+                        <input type="text" placeholder="您的公司">
+                    </div>
+                    <div class="form-group">
+                        <label>电子邮箱 *</label>
+                        <input type="email" placeholder="you@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>联系电话 *</label>
+                        <input type="tel" placeholder="手机或固话" required>
+                    </div>
+                    <div class="form-group">
+                        <label>感兴趣的产品</label>
+                        <select>
+                            <option>NovaSense 200</option>
+                            <option>EdgeHub X1</option>
+                            <option>CloudView 平台</option>
+                            <option>PowerLink 模块</option>
+                            <option>定制化方案</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>询盘类型</label>
+                        <select>
+                            <option>产品咨询</option>
+                            <option>技术合作</option>
+                            <option>批量采购</option>
+                            <option>其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>留言 / 需求描述</label>
+                        <textarea placeholder="请简要描述您的需求，以便我们更好地为您服务..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">✉️ 提交询盘</button>
+                <span style="margin-left: 1.2rem; font-size: 0.85rem; color: #6c7e9a;">我们承诺在1个工作日内回复</span>
+            </form>
+        </div>
+
+        <!-- 简单页脚 -->
+        <div class="divider"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #7a8b9f; flex-wrap: wrap; gap: 0.6rem;">
+            <div>© 2025 NovaTech 官网策划原型 | 简易首页</div>
+            <div style="display: flex; gap: 1.5rem;">
+                <span>隐私政策</span>
+                <span>使用条款</span>
+                <span>网站地图</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
