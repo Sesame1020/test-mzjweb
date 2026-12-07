@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美智健 - 全产业链营养健康解决方案</title>
+    <style>
+        /* ================= 基础重置 ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            color: #333;
+            background-color: #fff;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* 布局容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding { padding: 100px 0; }
+        .bg-light { background-color: #f4f7fc; } /* 略微带点蓝的浅灰底 */
+
+        /* 标题样式 */
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        /* 标题高亮改为蓝色 */
+        .section-title span { color: #2e5bff; }
+
+        .section-desc {
+            font-size: 16px;
+            color: #666;
+            max-width: 800px;
+            margin-bottom: 50px;
+        }
+
+        /* 按钮 */
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        /* 按钮改为蓝色 */
+        .btn-blue { background-color: #1e3a8a; color: #fff; }
+        .btn-blue:hover { background-color: #2e5bff; }
+        .btn-outline { border: 1px solid #1e3a8a; color: #1e3a8a; background: transparent; }
+        .btn-outline:hover { background: #1e3a8a; color: #fff; }
+
+        /* ================= 1. 顶部导航 ================= */
+        .navbar {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0a192f;
+            letter-spacing: 2px;
+        }
+        .nav-links { display: flex; gap: 40px; font-size: 16px; font-weight: 500; }
+        .nav-links a:hover { color: #2e5bff; }
+
+        /* ================= 2. 首屏 (Hero) ================= */
+        .hero {
+            height: 60vh;
+            min-height: 400px;
+            background: linear-gradient(rgba(10, 25, 47, 0.75), rgba(10, 25, 47, 0.85)), url('https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?q=80&w=2070&auto=format&fit=crop') center/cover;
+            display: flex;
+            align-items: center;
+            color: #fff;
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 500;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #ccd6f6;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        /* ================= 3. 关于美智健 ================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        /* 引用块改为蓝色系 */
+        .about-text blockquote {
+            border-left: 4px solid #2e5bff;
+            padding-left: 15px;
+            margin: 25px 0;
+            color: #0a192f;
+            font-weight: 500;
+            background: #f4f7fc;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        .stat-item h3 { font-size: 36px; color: #2e5bff; margin-bottom: 5px; }
+        .stat-item p { font-size: 14px; color: #888; }
+        .about-img {
+            width: 100%;
+            height: 480px;
+            background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop') center/cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* ================= 4. 核心业务 (两块) ================= */
+        .biz-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        .biz-card {
+            background: #fff;
+            padding: 60px 50px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid #f0f0f0;
+            text-align: center;
+        }
+        .biz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(46, 91, 255, 0.1);
+        }
+        /* 业务图标改为蓝色系 */
+        .biz-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: #eef4ff;
+            color: #2e5bff;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            text-align: center;
+            border-radius: 50%;
+        }
+        .biz-card h3 { font-size: 24px; margin-bottom: 15px; color: #0a192f; }
+        .biz-card p { font-size: 15px; color: #777; line-height: 1.8; }
+
+        /* ================= 5. 产品选型册 ================= */
+        .catalog-section { margin-bottom: 80px; }
+        .catalog-section:last-child { margin-bottom: 0; }
+        
+        /* 小标题改为蓝色 */
+        .sub-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0a192f;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .sub-title::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background: #2e5bff;
+            border-radius: 4px;
+        }
+
+        .catalog-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+        .catalog-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        .catalog-card:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.1); transform: translateY(-5px); }
+        .catalog-img-placeholder {
+            height: 200px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #adb5bd;
+            position: relative;
+        }
+        /* 标签改为蓝色系 */
+        .catalog-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #1e3a8a;
+            color: #fff;
+            padding: 4px 12px;
+            font-size: 12px;
+            border-radius: 20px;
+        }
+        .catalog-info { padding: 30px; }
+        .catalog-info h3 { font-size: 20px; margin-bottom: 10px; color: #111; }
+        .catalog-info p { font-size: 14px; color: #666; margin-bottom: 20px; }
+
+        /* ================= 6. 权威认证 ================= */
+        .cert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .cert-card {
+            background: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #eee;
+        }
+        .cert-icon {
+            width: 80px; height: 80px;
+            background: #eef4ff;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; color: #2e5bff;
+        }
+        .cert-card h4 { font-size: 18px; margin-bottom: 10px; color: #0a192f; }
+        .cert-card p { font-size: 13px; color: #888; }
+
+        /* ================= 7. 快速询盘 ================= */
+        .inquiry-section { background: #f4f7fc; }
+        .inquiry-form-container {
+            background: #fff;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+        .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 30px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-size: 14px; color: #333; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 15px; border: 1px solid #ddd; border-radius: 8px;
+            font-size: 14px; outline: none; transition: border 0.3s; font-family: inherit;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #2e5bff; }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .full-width { grid-column: span 3; }
+
+        /* ================= 8. 页脚 ================= */
+        .footer { background: #0a192f; color: #8892b0; padding: 80px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 40px; margin-bottom: 60px; }
+        .footer h4 { color: #fff; font-size: 16px; margin-bottom: 20px; }
+        .footer p { font-size: 14px; line-height: 1.8; }
+        .footer-links a { display: block; font-size: 14px; margin-bottom: 12px; transition: color 0.3s; }
+        .footer-links a:hover { color: #2e5bff; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; text-align: center; font-size: 13px; }
+
+        /* ================= 响应式适配 ================= */
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .biz-grid { grid-template-columns: 1fr; }
+            .catalog-grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .cert-grid { grid-template-columns: repeat(2, 1fr); }
+            .form-grid { grid-template-columns: repeat(2, 1fr); }
+            .full-width { grid-column: span 2; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding { padding: 60px 0; }
+            .hero h1 { font-size: 32px; }
+            .catalog-grid-3, .cert-grid, .form-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width { grid-column: span 1; }
+            .inquiry-form-container { padding: 30px; }
+            .stats-row { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 顶部导航 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">美智健</div>
+            <div class="nav-links">
+                <a href="#about">关于我们</a>
+                <a href="#business">核心业务</a>
+                <a href="#products">产品中心</a>
+                <a href="#certs">资质认证</a>
+            </div>
+            <a href="#inquiry" class="btn btn-blue">立即咨询</a>
+        </div>
+    </nav>
+
+    <!-- 2. 首屏 (公司定位) -->
+    <header class="hero">
+        <div class="container">
+            <h1>全产业链营养健康<br>综合解决方案提供商</h1>
+            <p>美智健 — 致力于成为高品质的特医及特膳食品研发生产商企业。</p>
+            <a href="#inquiry" class="btn btn-blue">获取代工/产品方案</a>
+        </div>
+    </header>
+
+    <!-- 3. 关于美智健 -->
+    <section id="about" class="section-padding">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2 class="section-title">关于<span>美智健</span></h2>
+                <p>美智健（湖州）生物科技有限公司成立于2018年，坐落于浙江省湖州市生物医药产业园。是一家集研发、生产、销售、服务于一体的科技型公司。</p>
+                <p>公司拥有CNAS管理标准的实验室和先进的全智能化产品生产线，领先的检验设备可对产品进行农残、兽残、重金属、抗生素等有害物质进行精确分析，并拥有对全项营养素的检测能力，为产品质量安全提供可靠的保证！</p>
+                
+                <blockquote>
+                    核心价值观：民以食为天，康养为民<br>
+                    经营理念：品质优先，德行天下
+                </blockquote>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>2亿元</h3>
+                        <p>项目投资</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>30000㎡</h3>
+                        <p>现代化厂房</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>17项</h3>
+                        <p>核心专利</p>
+                    </div>
+                </div>
+            </div>
+            <!-- 这里用了一张实验室相关的网图占位 -->
+            <div class="about-img"></div>
+        </div>
+    </section>
+
+    <!-- 4. 核心业务 (精减为两个) -->
+    <section id="business" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">核心<span>业务</span></h2>
+            <p class="section-desc">全产业链布局，全球化的元素储备与营养视野，为全球客户提供高品质的营养健康产品。</p>
+            
+            <div class="biz-grid">
+                <div class="biz-card">
+                    <div class="biz-icon">🏭</div>
+                    <h3>OEM / ODM 代工服务</h3>
+                    <p>依托全智能化生产线与严格的质量管理体系，提供液体、粉剂、软胶囊等多种剂型的定制化研发与代工生产服务，一站式满足品牌需求。</p>
+                </div>
+                <div class="biz-card">
+                    <div class="biz-icon">🏆</div>
+                    <h3>自有品牌产品</h3>
+                    <p>深耕特医及特膳食品领域，自主研发并生产高品质营养品，将全球化的元素储备转化为适合国人的精准营养方案。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 产品选型册 (分两块) -->
+    <section id="products" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">产品<span>中心</span></h2>
+            <p class="section-desc">我们提供灵活的代工服务与丰富的自有产品线，满足不同客户的多样化需求。</p>
+            
+            <!-- 代工模块 -->
+            <div class="catalog-section">
+                <h3 class="sub-title">OEM/ODM 代工剂型</h3>
+                <div class="catalog-grid-3">
+                    <div class="catalog-card">
+                        <div class="catalog-img-placeholder">
+                            <span class="catalog-tag">代工</span>
+                            💧
+                        </div>
+                        <div class="catalog-info">
+                            <h3>液体剂型</h3>
+                            <p>先进的全自动液体灌装线，适用于口服液、饮品等，保障活性成分稳定。</p>
+                            <a href="#inquiry" class="btn btn-outline">咨询代工</a>
+                        </div>
+                    </div>
+                    <div class="catalog-card">
+                        <div class="catalog-img-placeholder">
+                            <span class="catalog-tag">代工</span>
+                            🥣
+                        </div>
+                        <div class="catalog-info">
+                            <h3>粉剂剂型</h3>
+                            <p>十万级洁净车间，精准配料混合，适用于各类营养粉、固体饮料等产品。</p>
+                            <a href="#inquiry" class="btn btn-outline">咨询代工</a>
+                        </div>
+                    </div>
+                    <div class="catalog-card">
+                        <div class="catalog-img-placeholder">
+                            <span class="catalog-tag">代工</span>
+                            💊
+                        </div>
+                        <div class="catalog-info">
+                            <h3>软胶囊剂型</h3>
+                            <p>采用优质胶皮与先进压丸工艺，密封性好，有效保护易氧化营养素。</p>
+                            <a href="#inquiry" class="btn btn-outline">咨询代工</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 自有产品模块 -->
+            <div class="catalog-section" style="margin-top: 60px;">
+                <h3 class="sub-title">自有主推产品</h3>
+                <div class="catalog-grid-3">
+                    <div class="catalog-card">
+                        <div class="catalog-img-placeholder" style="background:#eef4ff; color:#2e5bff;">
+                            <span class="catalog-tag">主推</span>
+                            🧃
+                        </div>
+                        <div class="catalog-info">
+                            <h3>液体蛋白质</h3>
+                            <p>优质蛋白来源，液态好吸收，为身体快速补充所需营养，适合日常健康维护。</p>
+                            <a href="#inquiry" class="btn btn-outline">了解详情</a>
+                        </div>
+                    </div>
+                    <div class="catalog-card">
+                        <div class="catalog-img-placeholder" style="background:#f0f7ff; color:#1e3a8a;">
+                            <span class="catalog-tag" style="background:#1e3a8a;">爆款</span>
+                            🥛
+                        </div>
+                        <div class="catalog-info">
+                            <h3>美智健高蛋白高钙营养奶粉</h3>
+                            <p>专为中老年及需要补充蛋白质钙质的人群研发，强健骨骼，补充每日活力。</p>
+                            <a href="#inquiry" class="btn btn-outline">了解详情</a>
+                        </div>
+                    </div>
+                    <div class="catalog-card">
+                        <div class="catalog-img-placeholder" style="background:#e6f0ff; color:#0a192f;">
+                            <span class="catalog-tag" style="background:#0a192f;">热销</span>
+                            🌾
+                        </div>
+                        <div class="catalog-info">
+                            <h3>美智健高纤富硒多维营养奶粉</h3>
+                            <p>富含膳食纤维与微量元素硒，搭配多种维生素，全面满足特膳营养需求。</p>
+                            <a href="#inquiry" class="btn btn-outline">了解详情</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 权威认证 -->
+    <section id="certs" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">权威<span>认证</span></h2>
+            <p class="section-desc">严格遵循国际标准，从原料到成品，全程严苛把控，品质值得信赖。</p>
+            
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-icon">🔬</div>
+                    <h4>CNAS实验室认证</h4>
+                    <p>具备国家认可的专业检测能力</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">🌍</div>
+                    <h4>FSSC 22000</h4>
+                    <p>全球食品安全体系认证</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">🛡️</div>
+                    <h4>ISO 22000</h4>
+                    <p>食品安全管理体系认证</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">✅</div>
+                    <h4>ISO 9001</h4>
+                    <p>质量管理体系认证</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 快速询盘 -->
+    <section id="inquiry" class="section-padding inquiry-section">
+        <div class="container">
+            <div class="inquiry-form-container">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 10px;">快速<span>询盘</span></h2>
+                <p style="text-align: center; color: #666; margin-bottom: 40px;">请留下您的需求，我们承诺在1个工作日内为您提供专属方案。</p>
+                
+                <form onsubmit="alert('感谢您的询盘，我们会尽快联系您！(演示)'); return false;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>您的姓名 *</label>
+                            <input type="text" placeholder="例如：张先生" required>
+                        </div>
+                        <div class="form-group">
+                            <label>公司名称</label>
+                            <input type="text" placeholder="您的公司">
+                        </div>
+                        <div class="form-group">
+                            <label>联系电话 *</label>
+                            <input type="tel" placeholder="手机或固话" required>
+                        </div>
+                        <div class="form-group">
+                            <label>电子邮箱 *</label>
+                            <input type="email" placeholder="you@company.com" required>
+                        </div>
+                        <!-- 这里已经按照要求改成了三项 -->
+                        <div class="form-group">
+                            <label>感兴趣的业务</label>
+                            <select>
+                                <option>OEM/ODM代工</option>
+                                <option>美智健自有产品合作</option>
+                                <option>其他定制化需求</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>询盘类型</label>
+                            <select>
+                                <option>产品咨询</option>
+                                <option>代工报价</option>
+                                <option>样品申请</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>留言 / 需求描述</label>
+                            <textarea placeholder="请简要描述您的需求（如需要的剂型、预计起订量等），以便我们更好地为您服务..."></textarea>
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn btn-blue" style="padding: 15px 50px; font-size: 18px;">提交询盘</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="color: #fff; margin-bottom: 20px;">美智健</div>
+                    <p>全产业链营养健康解决方案提供商。致力于成为高品质的特医及特膳食品研发生产商企业。</p>
+                    <p style="margin-top: 10px; color: #5b6b82;">核心价值观：民以食为天，康养为民</p>
+                </div>
+                <div>
+                    <h4>快速链接</h4>
+                    <div class="footer-links">
+                        <a href="#about">关于我们</a>
+                        <a href="#business">核心业务</a>
+                        <a href="#products">产品中心</a>
+                        <a href="#certs">资质认证</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>联系方式</h4>
+                    <div class="footer-links">
+                        <a href="#">📧 邮箱：meizhijianhz@163.com</a>
+                        <a href="#">📱 电话：18768277810</a>
+                        <a href="#">📍 地址：浙江省湖州市环山路33号</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2025 美智健（湖州）生物科技有限公司 | 版权所有
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
