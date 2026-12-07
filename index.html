@@ -577,7 +577,7 @@
         </div>
     </section>
 
-    <!-- 8. 页脚 -->
+       <!-- 8. 页脚 -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
@@ -598,14 +598,20 @@
                 <div>
                     <h4>联系方式</h4>
                     <div class="footer-links">
-                        <a href="#">📧 邮箱：meizhijianhz@163.com</a>
-                        <a href="#">📱 电话：18768277810</a>
+                        <!-- 加了 mailto 和 tel，客户点一下就能直接发邮件/打电话 -->
+                        <a href="mailto:meizhijianhz@163.com">📧 邮箱：meizhijianhz@163.com</a>
+                        <a href="tel:18768277810">📱 电话：18768277810</a>
                         <a href="#">📍 地址：浙江省湖州市环山路33号</a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                © 2025 美智健（湖州）生物科技有限公司 | 版权所有
+                <div style="margin-bottom: 10px;">
+                    <!-- 点击弹窗显示隐私条款 -->
+                    <a href="#" onclick="alert('隐私政策\n\n美智健（湖州）生物科技有限公司非常重视您的隐私。我们收集您的姓名、电话和邮箱仅用于回复您的询盘和提供业务方案。我们承诺不会将您的信息泄露给任何第三方。'); return false;" style="color: #8892b0; text-decoration: none; margin: 0 10px;">隐私条款</a> | 
+                    <a href="#" onclick="alert('使用条款\n\n本网站所有内容（包括文字、图片、产品信息）归美智健所有。未经授权，请勿擅自复制或用于商业用途。'); return false;" style="color: #8892b0; text-decoration: none; margin: 0 10px;">使用条款</a>
+                </div>
+                <div>© 2025 美智健（湖州）生物科技有限公司 | 版权所有</div>
             </div>
         </div>
     </footer>
